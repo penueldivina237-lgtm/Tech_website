@@ -22,3 +22,6 @@ pnpm-debug.log*
 # Build outputs (add if you later build/bundle)
 dist/
 build/
+
+# Local demo folders (kept in separate repos)
+projects/

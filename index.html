@@ -716,7 +716,99 @@
       .social-icon { transition: none; }
       .pro-summary-accordion .acc-panel,
       .pro-summary-accordion .acc-icon { transition: none; }
+      .project-tile { transition: none !important; transform: none !important; }
+      .project-tile::before { display: none !important; }
     }
+
+    /* Projects section */
+    .sub-title {
+      text-align: center;
+      color: rgba(212,175,55,0.92);
+      font-size: 1.2rem;
+      margin: 26px 0 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px){
+      .projects-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px){
+      .projects-grid{ grid-template-columns: 1fr; }
+    }
+
+    .project-tile{
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      padding: 18px;
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(212,175,55,0.18);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      will-change: transform;
+    }
+
+    .project-tile::before{
+      content:"";
+      position:absolute;
+      inset: -72px;
+      background:
+        radial-gradient(440px 260px at 18% 18%, rgba(212,175,55,0.32), transparent 60%),
+        radial-gradient(420px 280px at 85% 30%, rgba(0,255,65,0.16), transparent 62%),
+        radial-gradient(520px 360px at 55% 90%, rgba(255,189,46,0.14), transparent 60%);
+      filter: blur(26px);
+      opacity: 0.55;
+      transform: translate3d(0,0,0);
+      pointer-events:none;
+    }
+
+    .project-tile:hover{
+      transform: translateY(-4px);
+      border-color: rgba(212,175,55,0.44);
+      background: rgba(0,0,0,0.55);
+      box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+    }
+
+    .project-tile > *{ position:relative; z-index:1; }
+
+    .project-head{ display:flex; align-items:flex-start; justify-content:space-between; gap: 12px; }
+    .project-name{ font-weight: 900; letter-spacing: 0.2px; color: #fff; }
+    .project-badge{ font-size: 0.75rem; color: #0a0a0a; background: rgba(212,175,55,0.92); padding: 6px 10px; border-radius: 999px; font-weight: 900; }
+    .project-desc{ margin-top: 10px; color: rgba(255,255,255,0.82); }
+
+    .tags{ display:flex; flex-wrap:wrap; gap: 8px; margin-top: 12px; }
+    .tag{
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.24);
+      background: rgba(212,175,55,0.08);
+      color: rgba(212,175,55,0.92);
+      font-weight: 800;
+    }
+
+    .tile-actions{ display:flex; flex-wrap:wrap; gap: 10px; margin-top: 14px; }
+
+    .media-embed{
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(212,175,55,0.18);
+    }
+
+    .media-embed iframe{ width: 100%; height: 100%; border: 0; display:block; }
+    .media-embed img{ width: 100%; height: 100%; object-fit: cover; display:block; }
+
+    .projects-note{ text-align:center; color:#cfcfcf; margin-top: 12px; }
 
     .about-grid {
       display: grid;
@@ -1866,6 +1958,7 @@
             <a role="menuitem" href="public/request-consultation.html">Request Consultation</a>
             <a role="menuitem" href="#tech">Delivery &amp; DevOps</a>
             <a role="menuitem" href="#gallery">Capabilities</a>
+            <a role="menuitem" href="#projects">Projects</a>
             <a role="menuitem" href="public/faq.html">FAQ</a>
             <a role="menuitem" href="#contact">Contact</a>
           </div>
@@ -1893,10 +1986,10 @@
             <a href="public/request-consultation.html" class="drawer-link drawer-cta">Request Consultation</a>
             <a href="#tech" class="drawer-link">Delivery & DevOps</a>
             <a href="#gallery" class="drawer-link">Capabilities</a>
+            <a href="#projects" class="drawer-link">Projects</a>
 
             <div class="drawer-dd-title" aria-hidden="true">Deep Dive</div>
             <a href="public/inside.html" class="drawer-link">Inside Services</a>
-            <a href="public/video.html" class="drawer-link">Service Demos</a>
             <a href="public/estimator.html" class="drawer-link">Project Estimator</a>
 
             <a href="public/faq.html" class="drawer-link">FAQ</a>
@@ -2191,6 +2284,109 @@
     </div>
   </section>
 
+  <section id="projects" class="section-dark">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">Selected repos and live links for clients and hiring managers.</p>
+
+      <div class="sub-title">Websites</div>
+      <div class="projects-grid" aria-label="Website projects">
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">Grace Revival Church</div>
+            <div class="project-badge">Website</div>
+          </div>
+          <p class="project-desc">Multi-page church site with events, sermons, donation modal, and contact form.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/penueldivina237-lgtm/grace-revival-church" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">Divine Bites Restaurant</div>
+            <div class="project-badge">Website</div>
+          </div>
+          <p class="project-desc">Restaurant site with menu filtering, gallery, and reservation form validation.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/penueldivina237-lgtm/divine-bites-restaurant" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">TechZone Store</div>
+            <div class="project-badge">Website</div>
+          </div>
+          <p class="project-desc">Front-end store demo with filters, modal quick view, and cart persistence (localStorage).</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/penueldivina237-lgtm/techzone-store" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">PrimeHomes Realty</div>
+            <div class="project-badge">Website</div>
+          </div>
+          <p class="project-desc">Listings UI with filters, property detail modal, and contact-agent flow.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/penueldivina237-lgtm/prime-homes-realty" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">Personal Portfolio</div>
+            <div class="project-badge">Website</div>
+          </div>
+          <p class="project-desc">Portfolio with projects modal, theme toggle, and proof media hosted in that site.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/penueldivina237-lgtm/personal-portfolio" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-note">Tip: each website is deployed from its own repo (open in a new tab).</div>
+
+      <div class="sub-title">Mobile &amp; Web Apps</div>
+      <div class="projects-grid" aria-label="Mobile and web apps">
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">Globalix Mobile App</div>
+            <div class="project-badge">Mobile</div>
+          </div>
+          <p class="project-desc">React Native / Expo app (TypeScript) integrated with admin + API services. Repo available on GitHub.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://github.com/globalix-group/globalix-mobile-app" target="_blank" rel="noreferrer">Repo</a>
+            <a class="btn btn-outline" href="https://github.com/globalix-group" target="_blank" rel="noreferrer">Org</a>
+          </div>
+        </article>
+
+        <article class="project-tile">
+          <div class="project-head">
+            <div class="project-name">Church Financial Control System (CFCS)</div>
+            <div class="project-badge">Web</div>
+          </div>
+          <p class="project-desc">React web app deployed on Vercel.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Vercel</span></div>
+          <div class="tile-actions">
+            <a class="btn btn-primary" href="https://cfcs-app.vercel.app" target="_blank" rel="noreferrer">Live</a>
+            <a class="btn btn-outline" href="https://github.com/Emmanuel123456789123456789/cfcs-app" target="_blank" rel="noreferrer">Repo</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-note">Proof media (videos/screenshots) live in <a href="https://github.com/penueldivina237-lgtm/personal-portfolio" target="_blank" rel="noreferrer" style="color:#d4af37; text-decoration: underline; font-weight: 800;">Personal Portfolio</a>.</div>
+    </div>
+  </section>
+
   <section id="contact" class="section-dark">
     <div class="container contact-center">
       <img src="assets/images/Image_06.png" alt="Divine Emmanuel" class="contact-image" />
@@ -2199,14 +2395,18 @@
       <div class="contact-role">AI-enabled Full‑Stack • DevSecOps • Cybersecurity</div>
 
       <div class="social-icons" aria-label="Social links">
-        <a class="social-icon" href="mailto:Emmanuel@globalix-inc.com" aria-label="Gmail">
+        <a class="social-icon" href="mailto:Emmanuel@globalix-inc.com" aria-label="Email">
           <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-11Zm2.2.1 5.8 4.7 5.8-4.7H6.2Zm11.8 2.2-5.3 4.3a1.5 1.5 0 0 1-1.9 0L5.5 8.8V17.5c0 .6.4 1 1 1h11c.6 0 1-.4 1-1V8.8Z"/>
           </svg>
         </a>
-        <a class="social-icon" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.8 31.8 0 0 0 2 12c0 1.6.1 3.2.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.3-1.6.4-3.2.4-4.8 0-1.6-.1-3.2-.4-4.8ZM10.3 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
+
+        <a class="social-icon" href="https://github.com/penueldivina237-lgtm" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 .5C5.73.5.75 5.68.75 12.1c0 5.14 3.24 9.5 7.74 11.04.57.11.78-.26.78-.57v-2.1c-3.15.71-3.82-1.39-3.82-1.39-.52-1.35-1.27-1.71-1.27-1.71-1.04-.74.08-.73.08-.73 1.15.08 1.75 1.21 1.75 1.21 1.02 1.79 2.67 1.27 3.32.97.1-.76.4-1.27.73-1.56-2.52-.29-5.17-1.3-5.17-5.78 0-1.28.44-2.33 1.16-3.15-.12-.29-.5-1.46.11-3.04 0 0 .95-.31 3.11 1.2a10.4 10.4 0 0 1 2.83-.39c.96 0 1.93.13 2.83.39 2.16-1.51 3.11-1.2 3.11-1.2.61 1.58.23 2.75.11 3.04.72.82 1.16 1.87 1.16 3.15 0 4.49-2.65 5.49-5.18 5.78.41.36.78 1.08.78 2.17v3.22c0 .31.2.68.79.56 4.49-1.55 7.73-5.9 7.73-11.03C23.25 5.68 18.27.5 12 .5Z"/>
+          </svg>
         </a>
+
         <a class="social-icon" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6.2-2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
         </a>
@@ -2526,14 +2726,6 @@
   <script>
     /* Continuous animations and AOS init removed */
   </script>
-  <!-- Video modal -->
-  <div id="videoModal" class="video-modal" aria-hidden="true">
-    <div class="video-modal-backdrop" data-action="close"></div>
-    <div class="video-modal-content" role="dialog" aria-modal="true" tabindex="-1">
-      <button class="video-modal-close" aria-label="Close video">✕</button>
-      <div id="videoModalPlayer" class="video-modal-player"></div>
-    </div>
-  </div>
 
   <!-- More+ Solutions modal -->
   <div id="moreSolutionsModal" class="more-modal" aria-hidden="true">
@@ -2546,6 +2738,7 @@
         <div class="more-modal-section-title">Navigation</div>
         <nav class="more-modal-links" aria-label="Navigation links">
           <a href="#home" class="more-modal-link">Home</a>
+          <a href="#projects" class="more-modal-link">Projects</a>
           <a href="public/request-consultation.html" class="more-modal-link more-modal-cta">Request Consultation</a>
           <a href="public/service-summary.html" class="more-modal-link">Service Summary</a>
           <a href="public/core-expertise.html" class="more-modal-link">Core Expertise</a>
@@ -2581,21 +2774,11 @@
         <div class="more-modal-section-title">Deep Dive</div>
         <nav class="more-modal-links" aria-label="Deep dive links">
           <a href="public/inside.html" class="more-modal-link">Inside Services</a>
-          <a href="public/video.html" class="more-modal-link">Service Demos</a>
           <a href="public/estimator.html" class="more-modal-link">Project Estimator</a>
         </nav>
       </div>
     </div>
   </div>
-  <style>
-    .video-modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:2000; }
-    .video-modal.show { display:flex; }
-    .video-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,0.75); }
-    .video-modal-content { position:relative; width:92%; max-width:980px; background:transparent; border-radius:8px; z-index:2; }
-    .video-modal-player iframe, .video-modal-player video { width:100%; height:60vh; border-radius:6px; }
-    .video-modal-close { position:absolute; right:-6px; top:-28px; background:#111; color:#fff; border:0; padding:8px 10px; border-radius:20px; cursor:pointer; font-size:14px; z-index:3; }
-    @media (max-width:600px){ .video-modal-player iframe, .video-modal-player video { height:52vh; } }
-  </style>
   <style>
     .more-modal {
       position: fixed;
@@ -2742,65 +2925,6 @@
   </style>
 
   <script>
-    (function(){
-      const videoMap = {
-        video1: 'https://www.youtube.com/embed/VIDEO_ID_1',
-        video2: 'https://www.youtube.com/embed/VIDEO_ID_2',
-        video3: 'https://www.youtube.com/embed/VIDEO_ID_3',
-      };
-
-      const modal = document.getElementById('videoModal');
-      const player = document.getElementById('videoModalPlayer');
-      const closeBtn = modal.querySelector('.video-modal-close');
-
-      let _lastFocus = null;
-      function openModal(key) {
-        const src = videoMap[key];
-        if (!src) return;
-        _lastFocus = document.activeElement;
-        player.innerHTML = '';
-        const iframe = document.createElement('iframe');
-        iframe.src = src + '?rel=0&autoplay=1';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-        player.appendChild(iframe);
-        modal.classList.add('show');
-        modal.setAttribute('aria-hidden','false');
-        document.body.style.overflow = 'hidden';
-        // focus the modal content for keyboard users
-        const content = modal.querySelector('.video-modal-content');
-        const closeBtn = modal.querySelector('.video-modal-close');
-        if (closeBtn) closeBtn.focus();
-        if (content) content.focus();
-      }
-
-      function closeModal(){
-        modal.classList.remove('show');
-        modal.setAttribute('aria-hidden','true');
-        player.innerHTML = '';
-        document.body.style.overflow = '';
-        if (_lastFocus && typeof _lastFocus.focus === 'function') _lastFocus.focus();
-        _lastFocus = null;
-      }
-
-      document.addEventListener('click', function(e){
-        const a = e.target.closest('.gallery-link');
-        if (!a) return;
-        e.preventDefault();
-        // href may be video.html#video1 or just a hash
-        const href = a.getAttribute('href') || '';
-        const hash = href.includes('#') ? href.split('#')[1] : a.dataset.video;
-        if (hash) openModal(hash);
-      });
-
-      modal.addEventListener('click', function(e){
-        if (e.target.dataset.action === 'close' || e.target === closeBtn) closeModal();
-      });
-
-      closeBtn.addEventListener('click', closeModal);
-      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
-    })();
-
     // Live AI + Workflow + Charts
     (function() {
       const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3173,346 +3297,58 @@
       initHeroBotline();
     })();
   </script>
-  <!-- Chat Launcher: WhatsApp -->
-  <div class="chat-launcher-wrap" aria-label="WhatsApp chat">
-    <button id="chatLauncher" class="chat-launcher" aria-haspopup="dialog" aria-controls="chatOverlay" aria-label="Open WhatsApp chat">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M4 5.5C4 4.12 5.12 3 6.5 3H17.5C18.88 3 20 4.12 20 5.5V14.5C20 15.88 18.88 17 17.5 17H10.2L6 20.4V17H6.5C5.12 17 4 15.88 4 14.5V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M7.5 7.8H16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M7.5 11.2H14.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-
-    <div id="chatOverlay" class="chat-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="chat-sheet" id="chatSheet" tabindex="-1" aria-label="WhatsApp chat">
-        <div class="chat-sheet-header">
-          <div class="chat-sheet-title">Chat</div>
-          <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
-        </div>
-
-        <div id="waPanel" class="wa-panel" aria-label="WhatsApp message" hidden>
-          <div class="wa-header">
-            <button type="button" class="wa-back" id="waBack" aria-label="Close chat">←</button>
-            <div class="wa-title">WhatsApp</div>
-          </div>
-
-          <div class="wa-body">
-            <div class="wa-note">Type a message here. When you press Send, WhatsApp opens in a new tab.</div>
-
-            <form class="wa-form" id="waForm" autocomplete="off">
-              <textarea id="waInput" class="wa-textarea" placeholder="Write your message…" aria-label="WhatsApp message"></textarea>
-              <button type="submit" class="wa-send" aria-label="Send on WhatsApp">Send</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- WhatsApp (direct link) -->
+  <a
+    class="wa-float"
+    href="https://wa.me/13653845983?text=Hi%20Divine%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20software%2C%20cybersecurity%2C%20and%2For%20DevSecOps%20services.%20Could%20we%20schedule%20a%20consultation%3F"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor" d="M12 2.25A9.75 9.75 0 0 0 3.23 16.6L2.25 21.75l5.24-1.68A9.75 9.75 0 1 0 12 2.25Zm0 2.1a7.65 7.65 0 0 1 0 15.3c-1.29 0-2.52-.32-3.6-.94l-.26-.14-3.07.99.58-3.18-.17-.31A7.65 7.65 0 0 1 12 4.35Zm-2.02 3.59c.2 0 .4.01.55.42l.68 1.66c.12.28.07.5-.1.7l-.42.49c-.12.14-.12.33-.02.49.47.83 1.28 1.64 2.13 2.13.16.09.35.09.49-.03l.49-.41c.2-.17.42-.22.7-.1l1.66.68c.41.16.42.36.42.56 0 1.06-.64 1.8-1.7 1.8-3.28 0-7.34-3.83-7.34-7.34 0-1.06.75-1.7 1.8-1.7Z"/>
+    </svg>
+  </a>
 
   <style>
-    .chat-launcher-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 5000; }
-
-    .chat-launcher {
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
       width: 60px;
       height: 60px;
-      border-radius: 50%;
+      border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      border: 4px solid rgba(255,255,255,0.10);
-      background: rgba(212,175,55,0.16);
-      color: #d4af37;
+      background: #25D366;
+      color: #ffffff;
+      border: 4px solid rgba(255,255,255,0.12);
       box-shadow: 0 10px 30px rgba(0,0,0,0.40);
-      transition: 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
+      text-decoration: none;
+      z-index: 5000;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .chat-launcher::before {
-      content: '';
-      position: absolute;
-      inset: -10px;
-      border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.35);
-      opacity: 0.0;
-      transform: scale(0.92);
-      animation: chatPulse 1800ms ease-in-out infinite;
-      pointer-events: none;
+    .wa-float svg { width: 28px; height: 28px; display: block; }
+
+    .wa-float:hover {
+      transform: translateY(-2px) scale(1.04);
+      filter: brightness(1.05);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.52);
     }
 
-    @keyframes chatPulse {
-      0% { opacity: 0.0; transform: scale(0.92); }
-      35% { opacity: 0.55; transform: scale(1.02); }
-      70% { opacity: 0.10; transform: scale(1.10); }
-      100% { opacity: 0.0; transform: scale(0.92); }
-    }
-
-    .chat-launcher:hover { transform: scale(1.06) rotate(3deg); background: rgba(212,175,55,0.22); }
-
-    .chat-overlay {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: flex-end;
-      justify-content: flex-end;
-      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-      background: rgba(0,0,0,0.55);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-
-    body.chat-open { overflow: hidden; }
-
-    .chat-sheet [hidden] { display: none !important; }
-
-    .chat-sheet {
-      width: min(460px, 94vw);
-      height: min(720px, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
-      max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      overflow: hidden;
-      position: relative;
-      isolation: isolate;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.20);
-      background: rgba(0,0,0,0.55);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-      transform: translateY(16px) scale(0.98);
-      opacity: 0;
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
-      will-change: transform, opacity;
-      display: grid;
-      grid-template-rows: auto 1fr;
-    }
-
-    .chat-sheet::after {
-      content: '';
-      position: absolute;
-      inset: -46px;
-      background:
-        radial-gradient(420px 240px at 20% 15%, rgba(212,175,55,0.40), transparent 60%),
-        radial-gradient(360px 220px at 85% 20%, rgba(37,211,102,0.22), transparent 62%),
-        radial-gradient(520px 360px at 55% 85%, rgba(212,175,55,0.18), transparent 60%);
-      filter: blur(26px);
-      opacity: 0.70;
-      transform: translate3d(0,0,0);
-      animation: chatAurora 6.2s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .chat-sheet > * { position: relative; z-index: 1; }
-
-    @keyframes chatAurora {
-      0% { transform: translate3d(-10px, 8px, 0) scale(1.02); opacity: 0.55; }
-      45% { transform: translate3d(12px, -10px, 0) scale(1.06); opacity: 0.85; }
-      100% { transform: translate3d(-10px, 8px, 0) scale(1.02); opacity: 0.55; }
-    }
-
-    .chat-overlay.is-open .chat-sheet { transform: translateY(0) scale(1); opacity: 1; }
-
-    .chat-sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .chat-sheet-title {
-      color: rgba(255,255,255,0.92);
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-    }
-
-    .chat-close {
-      background: transparent;
-      border: 0;
-      color: rgba(255,255,255,0.92);
-      font-size: 1.6rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 4px;
-    }
-
-    .wa-panel {
-      height: 100%;
-      display: grid;
-      grid-template-rows: auto 1fr;
-      padding: 0;
-      min-height: 0;
-    }
-
-    .wa-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .wa-back {
-      border: 1px solid rgba(212,175,55,0.18);
-      background: rgba(212,175,55,0.10);
-      color: #d4af37;
-      border-radius: 999px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 900;
-    }
-
-    .wa-title { color: rgba(255,255,255,0.92); font-weight: 900; }
-
-    .wa-body {
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-
-    .wa-note {
-      color: rgba(255,255,255,0.72);
-      font-size: 0.92rem;
-      line-height: 1.4;
-    }
-
-    .wa-form {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      gap: 10px;
-      min-height: 0;
-    }
-
-    .wa-textarea {
-      width: 100%;
-      min-height: 140px;
-      max-height: 40vh;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.92);
-      outline: none;
-      resize: none;
-      overflow: auto;
-      font-family: inherit;
-    }
-
-    .wa-textarea:focus {
-      border-color: rgba(212,175,55,0.55);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.10);
-    }
-
-    .wa-send {
-      border-radius: 999px;
-      padding: 12px 14px;
-      border: 1px solid rgba(212,175,55,0.55);
-      background: rgba(212,175,55,0.14);
-      color: #d4af37;
-      font-weight: 900;
-      cursor: pointer;
-      min-width: 78px;
-    }
-
-    @media (max-width: 480px) {
-      .chat-overlay { justify-content: center; }
-      .chat-sheet { width: min(520px, 96vw); }
+    .wa-float:focus-visible {
+      outline: 3px solid rgba(212,175,55,0.55);
+      outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chat-launcher, .chat-sheet { transition: none; }
-      .chat-launcher::before { animation: none; }
-      .chat-sheet::after { animation: none; }
-      .chat-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .wa-float { transition: none; }
+      .wa-float:hover { transform: none; }
     }
   </style>
-
-  <script>
-    (function() {
-      const launcher = document.getElementById('chatLauncher');
-      const overlay = document.getElementById('chatOverlay');
-      const sheet = document.getElementById('chatSheet');
-      const closeBtn = document.getElementById('chatClose');
-
-      const waPanel = document.getElementById('waPanel');
-      const waBack = document.getElementById('waBack');
-      const waForm = document.getElementById('waForm');
-      const waInput = document.getElementById('waInput');
-
-      if (!launcher || !overlay || !sheet || !closeBtn || !waPanel || !waBack || !waForm || !waInput) return;
-
-      const WA_NUMBER = '13653845983';
-
-      let lastActiveEl = null;
-
-      function showWhatsApp(prefill) {
-        waPanel.hidden = false;
-        const defaultMsg = "Hi Divine, I visited your website and would like to discuss software, cybersecurity, and/or DevSecOps services. Could we schedule a consultation?";
-        const msg = String(prefill || '').trim() || defaultMsg;
-        if (!String(waInput.value || '').trim()) waInput.value = msg;
-        setTimeout(() => {
-          try { waInput.focus({ preventScroll: true }); } catch (e) {}
-        }, 0);
-      }
-
-      function openWhatsApp(text) {
-        const defaultMsg = "Hi Divine, I visited your website and would like to discuss software, cybersecurity, and/or DevSecOps services. Could we schedule a consultation?";
-        const msg = String(text || '').trim() || defaultMsg;
-        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank', 'noopener');
-      }
-
-      function openOverlay() {
-        lastActiveEl = document.activeElement;
-        overlay.style.display = 'flex';
-        overlay.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('chat-open');
-        requestAnimationFrame(() => overlay.classList.add('is-open'));
-        setTimeout(() => {
-          try { sheet.focus({ preventScroll: true }); } catch (e) {}
-        }, 0);
-        showWhatsApp();
-      }
-
-      function closeOverlay() {
-        overlay.classList.remove('is-open');
-        overlay.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('chat-open');
-        setTimeout(() => {
-          overlay.style.display = 'none';
-          waPanel.hidden = true;
-          try { lastActiveEl && lastActiveEl.focus && lastActiveEl.focus(); } catch (e) {}
-        }, 180);
-      }
-
-      launcher.addEventListener('click', openOverlay);
-      closeBtn.addEventListener('click', closeOverlay);
-      waBack.addEventListener('click', closeOverlay);
-
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeOverlay();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (overlay.getAttribute('aria-hidden') === 'true') return;
-        if (e.key === 'Escape') closeOverlay();
-      });
-
-      waForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        openWhatsApp(waInput.value);
-        closeOverlay();
-      });
-    })();
-  </script>
 
   <script>
 
